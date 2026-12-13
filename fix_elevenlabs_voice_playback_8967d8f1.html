@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English with Mustufa Haider</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for Interactive 3D Teacher Mustufa Haider -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+
+        /* Smooth Teacher Photo Frame Animations */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .teacher-photo-float {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes speakingGlow {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35), 0 12px 24px -6px rgba(37, 99, 235, 0.3); }
+            50% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0.55), 0 16px 30px -4px rgba(37, 99, 235, 0.45); }
+        }
+        .is-speaking .teacher-photo-frame {
+            animation: speakingGlow 1.1s ease-in-out infinite;
+            border-color: #2563eb !important;
+        }
+
+        /* Realistic Human-Like Talking Mouth & Natural Hand Poses */
+        @keyframes realisticMouthSpeak {
+            0%, 100% { transform: scaleY(0.18) scaleX(0.96); }
+            14% { transform: scaleY(0.85) scaleX(1.06); }
+            28% { transform: scaleY(0.32) scaleX(1.12); }
+            44% { transform: scaleY(1.08) scaleX(0.92); }
+            60% { transform: scaleY(0.24) scaleX(1.02); }
+            76% { transform: scaleY(0.78) scaleX(1.08); }
+            90% { transform: scaleY(0.28) scaleX(0.98); }
+        }
+        .character-mouth-talking {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: realisticMouthSpeak 0.46s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+        }
+
+        @keyframes naturalLeftPose {
+            0%, 100% { transform: rotate(0deg); }
+            35% { transform: rotate(-7deg); }
+            70% { transform: rotate(4deg); }
+        }
+        .character-hand-left-active {
+            transform-box: fill-box;
+            transform-origin: 18% 82%;
+            animation: naturalLeftPose 2.2s ease-in-out infinite;
+        }
+
+        @keyframes subtleBookHold {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(-11.5deg); }
+        }
+        .character-book-gesture {
+            transform-box: fill-box;
+            transform-origin: center center;
+            animation: subtleBookHold 2.4s ease-in-out infinite;
+        }
+
+        @keyframes headNod {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(1.6deg); }
+            70% { transform: rotate(-1.2deg); }
+        }
+        .is-speaking .character-head-group {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: headNod 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .mic-listening {
+            animation: pulseRing 1.4s infinite;
+            background-color: #ef4444 !important;
+            color: white !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-blue-100 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="relative w-11 h-11 rounded-2xl overflow-hidden border-2 border-blue-500 shadow-md shadow-blue-200 bg-indigo-950 flex items-center justify-center shrink-0">
+                    <img src="Gemini_Generated_Image_brer6cbrer6cbrer_5.png" alt="Mustufa Haider" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="teacher-avatar-img w-full h-full object-cover object-top">
+                    <svg style="display:none" viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="#1e1b4b"/>
+                        <path d="M22 100 C22 72, 78 72, 78 100 Z" fill="#38bdf8"/>
+                        <path d="M40 72 L50 96 L60 72 Z" fill="#ffffff"/>
+                        <circle cx="50" cy="46" r="22" fill="#fed7aa"/>
+                        <path d="M26 42 C24 18, 76 18, 74 42 C72 28, 56 26, 50 30 C42 25, 28 30, 26 42 Z" fill="#451a03"/>
+                        <circle cx="42" cy="46" r="3" fill="#451a03"/>
+                        <circle cx="58" cy="46" r="3" fill="#451a03"/>
+                        <path d="M43 56 Q50 62 57 56" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Mustufa Haider's English Class</h1>
+                    <p class="text-xs text-blue-600 font-semibold">Interactive 1-on-1 Voice & Hindi-Assisted Learning</p>
+                </div>
+            </div>
+
+            <!-- Student Progress & Status Bar (Visible in Classroom) -->
+            <div id="header-stats" class="hidden flex-wrap items-center gap-2 sm:gap-3">
+                <div class="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-graduate text-blue-600"></i>
+                    <span id="hdr-name">Student</span>
+                    <span class="text-blue-300">|</span>
+                    <span id="hdr-level" class="uppercase text-indigo-600">Basic</span>
+                </div>
+
+                <div class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span>Score: <span id="hdr-score">0</span></span>
+                </div>
+
+                <div class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span>Learned: <span id="hdr-progress">0</span></span>
+                </div>
+
+                <div id="elevenlabs-status-badge" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold flex items-center gap-1.5" title="Voice Engine: ElevenLabs">
+                    <i class="fa-solid fa-waveform-lines text-indigo-600"></i>
+                    <span>ElevenLabs Voice</span>
+                </div>
+
+                <button onclick="resetStudentSetup()" title="Change Name, Level or Mode" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 transition text-xs font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-gear"></i>
+                    <span class="hidden sm:inline">Settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+
+        <!-- =============================================================== -->
+        <!-- SCREEN 1: STUDENT INTRODUCTION & ONBOARDING                     -->
+        <!-- =============================================================== -->
+        <section id="intro-screen" class="w-full max-w-4xl bg-white rounded-3xl shadow-xl shadow-blue-100/80 border border-blue-100 p-6 sm:p-8 animate-fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                <!-- Left Column: Uploaded Teacher Photo (Mustufa Haider) -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-indigo-950 via-blue-900 to-indigo-950 rounded-3xl p-4 border border-blue-200 shadow-inner">
+                    <div id="intro-teacher-wrap" class="w-full max-w-[240px] flex flex-col items-center justify-center">
+                        <div class="teacher-photo-frame teacher-photo-float w-full aspect-[3/4.6] rounded-2xl overflow-hidden border-4 border-white/80 shadow-xl bg-indigo-950 flex items-center justify-center relative">
+                            <img src="Gemini_Generated_Image_brer6cbrer6cbrer_5.png" alt="Teacher Mustufa Haider" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="teacher-main-img w-full h-full object-cover object-top">
+                            <!-- Exact Match Character Illustration Fallback when local file path isn't served -->
+                            <svg style="display:none" viewBox="0 0 300 460" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="bgGlowIntro" cx="50%" cy="45%" r="60%">
+                                        <stop offset="0%" stop-color="#312e81"/>
+                                        <stop offset="100%" stop-color="#17153b"/>
+                                    </radialGradient>
+                                </defs>
+                                <rect width="300" height="460" fill="url(#bgGlowIntro)"/>
+                                <ellipse cx="150" cy="426" rx="85" ry="12" fill="#0f0e29" opacity="0.7"/>
+                                <!-- White Sneakers -->
+                                <path d="M90 404 C90 393, 134 393, 136 406 L136 420 C136 424, 86 424, 86 416 Z" fill="#f8fafc"/>
+                                <rect x="86" y="416" width="50" height="6" rx="3" fill="#cbd5e1"/>
+                                <path d="M164 406 C166 393, 210 393, 210 404 L214 416 C214 424, 164 424, 164 420 Z" fill="#f8fafc"/>
+                                <rect x="164" y="416" width="50" height="6" rx="3" fill="#cbd5e1"/>
+                                <!-- Dark Trousers -->
+                                <path d="M112 260 L104 398 L134 398 L146 286 L154 286 L166 398 L196 398 L188 260 Z" fill="#1e293b"/>
+                                <rect x="112" y="254" width="76" height="10" fill="#0f172a"/>
+                                <rect x="144" y="253" width="12" height="12" rx="2" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+                                <!-- Left Open Gesturing Arm (Animated when speaking) -->
+                                <g class="character-hand-left">
+                                    <path d="M192 146 C224 166, 240 162, 256 144 L244 132 C230 146, 216 146, 196 134 Z" fill="#38bdf8"/>
+                                    <path d="M244 132 L256 144 L261 139 L249 127 Z" fill="#ffffff"/>
+                                    <path d="M255 135 C262 126, 276 116, 281 120 C285 123, 274 134, 268 139 C264 143, 256 142, 255 135 Z" fill="#fed7aa"/>
+                                </g>
+                                <!-- White Shirt & Sky Blue Blazer -->
+                                <path d="M112 134 L188 134 L194 256 L106 256 Z" fill="#ffffff"/>
+                                <path d="M104 134 L138 134 L148 264 L100 264 Z" fill="#38bdf8"/>
+                                <path d="M196 134 L162 134 L152 264 L200 264 Z" fill="#38bdf8"/>
+                                <polygon points="134,134 149,192 126,178" fill="#0ea5e9"/>
+                                <polygon points="166,134 151,192 174,178" fill="#0ea5e9"/>
+                                <!-- Name Badge: Mustufa Haider -->
+                                <rect x="160" y="160" width="32" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <text x="176" y="167" font-size="5.5" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="Inter, sans-serif">Mustufa</text>
+                                <text x="176" y="173.5" font-size="5.5" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="Inter, sans-serif">Haider</text>
+                                <!-- Right Arm Holding English Learning Book -->
+                                <g class="character-book-wrap">
+                                    <path d="M104 136 C74 162, 68 198, 92 214 L104 200 C88 190, 92 168, 112 152 Z" fill="#38bdf8"/>
+                                    <g transform="rotate(-10 116 196)">
+                                        <rect x="86" y="156" width="58" height="74" rx="5" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+                                        <text x="115" y="178" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">English</text>
+                                        <text x="115" y="190" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Learning</text>
+                                        <!-- UK Flag Icon on Book -->
+                                        <rect x="101" y="198" width="28" height="16" rx="2" fill="#1d4ed8"/>
+                                        <path d="M101 198 L129 214 M129 198 L101 214" stroke="#ffffff" stroke-width="2.5"/>
+                                        <path d="M115 198 L115 214 M101 206 L129 206" stroke="#ffffff" stroke-width="4"/>
+                                        <path d="M115 198 L115 214 M101 206 L129 206" stroke="#ef4444" stroke-width="2.2"/>
+                                    </g>
+                                    <ellipse cx="112" cy="206" rx="14" ry="9" fill="#fed7aa"/>
+                                </g>
+                                <!-- Neck, Head, Talking Mouth & Curly Brown Hair -->
+                                <g class="character-head-group">
+                                    <rect x="138" y="110" width="24" height="26" rx="10" fill="#fed7aa"/>
+                                    <circle cx="106" cy="82" r="11" fill="#fdba74"/>
+                                    <circle cx="194" cy="82" r="11" fill="#fdba74"/>
+                                    <rect x="108" y="34" width="84" height="84" rx="40" fill="#fed7aa"/>
+                                    <!-- Fluffy Curly Hair -->
+                                    <path d="M104 66 C94 36, 114 14, 150 14 C186 14, 206 36, 196 66 C192 44, 174 36, 152 42 C132 34, 110 42, 104 66 Z" fill="#451a03"/>
+                                    <ellipse cx="134" cy="22" rx="22" ry="12" fill="#5c2406"/>
+                                    <ellipse cx="168" cy="24" rx="20" ry="11" fill="#3a1502"/>
+                                    <!-- Expressive Eyes, Eyebrows & Animated Talking Mouth -->
+                                    <path d="M122 62 Q132 56 141 61" stroke="#3a1502" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                    <path d="M159 61 Q168 56 178 62" stroke="#3a1502" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                    <circle cx="132" cy="75" r="7" fill="#ffffff"/>
+                                    <circle cx="133" cy="75" r="4.5" fill="#451a03"/>
+                                    <circle cx="134.5" cy="73.5" r="1.8" fill="#ffffff"/>
+                                    <circle cx="168" cy="75" r="7" fill="#ffffff"/>
+                                    <circle cx="167" cy="75" r="4.5" fill="#451a03"/>
+                                    <circle cx="168.5" cy="73.5" r="1.8" fill="#ffffff"/>
+                                    <g class="character-mouth">
+                                        <ellipse cx="150" cy="96" rx="11" ry="6.5" fill="#7f1d1d"/>
+                                        <path d="M141 93 Q150 96 159 93 L158 95.5 Q150 98 142 95.5 Z" fill="#ffffff"/>
+                                        <ellipse cx="150" cy="99.5" rx="7.5" ry="3.2" fill="#fb7185"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="mt-3 px-4 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold tracking-wide shadow-sm">
+                            Teacher Mustufa Haider
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Welcome Speech Bubble & Student Questions -->
+                <div class="md:col-span-7 space-y-5">
+                    <!-- Teacher Speech Bubble -->
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 relative">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">
+                                <i class="fa-solid fa-comment-dots mr-1"></i> मुस्तफा हैदर कहते हैं:
+                            </span>
+                        </div>
+                        <p id="intro-speech-text" class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">
+                            "नमस्ते! मेरा नाम मुस्तफा हैदर है। आपका नाम क्या है? वह बताओ मुझे, मैं आपको आपके नाम से ही बुलाऊँगा। आप बेसिक से सीखना चाहते हैं या एडवांस से? और आप वर्ड मीनिंग सीखना चाहते हैं या इंग्लिश सेंटेंसेस?"
+                        </p>
+                        <p id="voice-error-banner" class="hidden mt-2 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+                    </div>
+
+                    <!-- Onboarding Form -->
+                    <form id="onboarding-form" class="space-y-4">
+                        <!-- 1. Student Name -->
+                        <div>
+                            <label for="input-name" class="block text-sm font-bold text-slate-700 mb-1">
+                                1. What is your name?
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-500">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="input-name" required maxlength="25" placeholder="Enter your name (e.g., Aryan, Fatima, Rohan)..."
+                                    class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none font-semibold text-slate-800 transition">
+                            </div>
+                            <p id="err-name" class="hidden text-rose-500 text-xs font-bold mt-1">Please enter your name so Mustufa Haider can address you!</p>
+                        </div>
+
+                        <!-- 2. English Learning Level -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                                2. What is your English learning level?
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="level" value="basic" class="peer sr-only" checked>
+                                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 hover:border-blue-300 transition">
+                                        <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+                                            <i class="fa-solid fa-seedling text-emerald-500"></i> Basic
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">Slow pace, simple everyday words & Hindi help.</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="level" value="advanced" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 hover:border-blue-300 transition">
+                                        <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
+                                            <i class="fa-solid fa-rocket text-indigo-500"></i> Advanced
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">Natural pace, fluent expressions & rich vocabulary.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. Preferred Learning Mode -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                                3. How would you like to learn?
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mode" value="words" class="peer sr-only">
+                                    <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 text-center transition">
+                                        <i class="fa-solid fa-spell-check text-blue-600 mb-1"></i>
+                                        <div class="font-bold text-xs sm:text-sm text-slate-900">Word Meanings</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mode" value="sentences" class="peer sr-only">
+                                    <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 text-center transition">
+                                        <i class="fa-solid fa-align-left text-indigo-600 mb-1"></i>
+                                        <div class="font-bold text-xs sm:text-sm text-slate-900">English Sentences</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="mode" value="both" class="peer sr-only" checked>
+                                    <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 text-center transition">
+                                        <i class="fa-solid fa-layer-group text-amber-500 mb-1"></i>
+                                        <div class="font-bold text-xs sm:text-sm text-slate-900">Both Words & Sentences</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg shadow-blue-200 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Start Class with Mustufa Haider</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SCREEN 2: MAIN INTERACTIVE CLASSROOM                            -->
+        <!-- =============================================================== -->
+        <section id="classroom-screen" class="hidden w-full max-w-6xl animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT SIDEBAR: ALWAYS-VISIBLE PHOTO OF MUSTUFA HAIDER -->
+                <div class="lg:col-span-4 bg-white rounded-3xl shadow-lg shadow-blue-100/70 border border-blue-100 p-5 flex flex-col items-center sticky top-20">
+                    
+                    <!-- Live Speech Bubble Above Teacher -->
+                    <div class="w-full bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 mb-3 relative">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-extrabold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
+                                <span id="speaking-dot" class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                Mustufa Haider
+                            </span>
+                            <button type="button" onclick="replayTeacherSpeech()" class="px-2.5 py-1 rounded-full bg-white hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition flex items-center gap-1 cursor-pointer" title="Replay Voice">
+                                <i class="fa-solid fa-rotate-right"></i> Replay Voice
+                            </button>
+                        </div>
+                        <p id="teacher-speech-text" class="text-slate-800 text-sm font-medium leading-relaxed">
+                            Welcome to class! Let's begin our English lesson.
+                        </p>
+                        <p id="classroom-voice-error" class="hidden mt-2 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+                    </div>
+
+                    <!-- Exact Teacher Photo (Full Display) -->
+                    <div id="classroom-teacher-wrap" class="w-full max-w-[230px] flex flex-col items-center justify-center">
+                        <div class="teacher-photo-frame teacher-photo-float w-full aspect-[3/4.6] rounded-2xl overflow-hidden border-4 border-blue-100 shadow-lg bg-indigo-950 flex items-center justify-center relative">
+                            <img src="Gemini_Generated_Image_brer6cbrer6cbrer_5.png" alt="Teacher Mustufa Haider" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="teacher-main-img w-full h-full object-cover object-top">
+                            <svg style="display:none" viewBox="0 0 300 460" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="bgGlowClass" cx="50%" cy="45%" r="60%">
+                                        <stop offset="0%" stop-color="#312e81"/>
+                                        <stop offset="100%" stop-color="#17153b"/>
+                                    </radialGradient>
+                                </defs>
+                                <rect width="300" height="460" fill="url(#bgGlowClass)"/>
+                                <ellipse cx="150" cy="426" rx="85" ry="12" fill="#0f0e29" opacity="0.7"/>
+                                <path d="M90 404 C90 393, 134 393, 136 406 L136 420 C136 424, 86 424, 86 416 Z" fill="#f8fafc"/>
+                                <rect x="86" y="416" width="50" height="6" rx="3" fill="#cbd5e1"/>
+                                <path d="M164 406 C166 393, 210 393, 210 404 L214 416 C214 424, 164 424, 164 420 Z" fill="#f8fafc"/>
+                                <rect x="164" y="416" width="50" height="6" rx="3" fill="#cbd5e1"/>
+                                <path d="M112 260 L104 398 L134 398 L146 286 L154 286 L166 398 L196 398 L188 260 Z" fill="#1e293b"/>
+                                <rect x="112" y="254" width="76" height="10" fill="#0f172a"/>
+                                <rect x="144" y="253" width="12" height="12" rx="2" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+                                <g class="character-hand-left">
+                                    <path d="M192 146 C224 166, 240 162, 256 144 L244 132 C230 146, 216 146, 196 134 Z" fill="#38bdf8"/>
+                                    <path d="M244 132 L256 144 L261 139 L249 127 Z" fill="#ffffff"/>
+                                    <path d="M255 135 C262 126, 276 116, 281 120 C285 123, 274 134, 268 139 C264 143, 256 142, 255 135 Z" fill="#fed7aa"/>
+                                </g>
+                                <path d="M112 134 L188 134 L194 256 L106 256 Z" fill="#ffffff"/>
+                                <path d="M104 134 L138 134 L148 264 L100 264 Z" fill="#38bdf8"/>
+                                <path d="M196 134 L162 134 L152 264 L200 264 Z" fill="#38bdf8"/>
+                                <polygon points="134,134 149,192 126,178" fill="#0ea5e9"/>
+                                <polygon points="166,134 151,192 174,178" fill="#0ea5e9"/>
+                                <rect x="160" y="160" width="32" height="16" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <text x="176" y="167" font-size="5.5" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="Inter, sans-serif">Mustufa</text>
+                                <text x="176" y="173.5" font-size="5.5" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="Inter, sans-serif">Haider</text>
+                                <g class="character-book-wrap">
+                                    <path d="M104 136 C74 162, 68 198, 92 214 L104 200 C88 190, 92 168, 112 152 Z" fill="#38bdf8"/>
+                                    <g transform="rotate(-10 116 196)">
+                                        <rect x="86" y="156" width="58" height="74" rx="5" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+                                        <text x="115" y="178" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">English</text>
+                                        <text x="115" y="190" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle" font-family="Inter, sans-serif">Learning</text>
+                                        <rect x="101" y="198" width="28" height="16" rx="2" fill="#1d4ed8"/>
+                                        <path d="M101 198 L129 214 M129 198 L101 214" stroke="#ffffff" stroke-width="2.5"/>
+                                        <path d="M115 198 L115 214 M101 206 L129 206" stroke="#ffffff" stroke-width="4"/>
+                                        <path d="M115 198 L115 214 M101 206 L129 206" stroke="#ef4444" stroke-width="2.2"/>
+                                    </g>
+                                    <ellipse cx="112" cy="206" rx="14" ry="9" fill="#fed7aa"/>
+                                </g>
+                                <g class="character-head-group">
+                                    <rect x="138" y="110" width="24" height="26" rx="10" fill="#fed7aa"/>
+                                    <circle cx="106" cy="82" r="11" fill="#fdba74"/>
+                                    <circle cx="194" cy="82" r="11" fill="#fdba74"/>
+                                    <rect x="108" y="34" width="84" height="84" rx="40" fill="#fed7aa"/>
+                                    <path d="M104 66 C94 36, 114 14, 150 14 C186 14, 206 36, 196 66 C192 44, 174 36, 152 42 C132 34, 110 42, 104 66 Z" fill="#451a03"/>
+                                    <ellipse cx="134" cy="22" rx="22" ry="12" fill="#5c2406"/>
+                                    <ellipse cx="168" cy="24" rx="20" ry="11" fill="#3a1502"/>
+                                    <path d="M122 62 Q132 56 141 61" stroke="#3a1502" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                    <path d="M159 61 Q168 56 178 62" stroke="#3a1502" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                    <circle cx="132" cy="75" r="7" fill="#ffffff"/>
+                                    <circle cx="133" cy="75" r="4.5" fill="#451a03"/>
+                                    <circle cx="134.5" cy="73.5" r="1.8" fill="#ffffff"/>
+                                    <circle cx="168" cy="75" r="7" fill="#ffffff"/>
+                                    <circle cx="167" cy="75" r="4.5" fill="#451a03"/>
+                                    <circle cx="168.5" cy="73.5" r="1.8" fill="#ffffff"/>
+                                    <g class="character-mouth">
+                                        <ellipse cx="150" cy="96" rx="11" ry="6.5" fill="#7f1d1d"/>
+                                        <path d="M141 93 Q150 96 159 93 L158 95.5 Q150 98 142 95.5 Z" fill="#ffffff"/>
+                                        <ellipse cx="150" cy="99.5" rx="7.5" ry="3.2" fill="#fb7185"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="mt-3 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-extrabold tracking-wide">
+                            Mustufa Haider • English Teacher
+                        </span>
+                    </div>
+                </div>
+
+                <!-- RIGHT WORKSPACE: INTERACTIVE LESSONS & VOICE PRACTICE -->
+                <div class="lg:col-span-8 space-y-5">
+
+                    <!-- Mode Switcher Tabs -->
+                    <div class="bg-white p-2 rounded-2xl shadow-sm border border-blue-100 flex flex-wrap gap-2">
+                        <button type="button" onclick="switchMode('words')" id="nav-words" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-xs cursor-pointer">
+                            <i class="fa-solid fa-spell-check"></i>
+                            <span>Word Meanings</span>
+                        </button>
+                        <button type="button" onclick="switchMode('sentences')" id="nav-sentences" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-slate-600 hover:bg-blue-50 cursor-pointer">
+                            <i class="fa-solid fa-align-left"></i>
+                            <span>English Sentences</span>
+                        </button>
+                        <button type="button" onclick="switchMode('conversation')" id="nav-conversation" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-slate-600 hover:bg-blue-50 cursor-pointer">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Daily Practice Chat</span>
+                        </button>
+                    </div>
+
+                    <!-- =================================================== -->
+                    <!-- PANEL A: WORD MEANING LESSON                        -->
+                    <!-- =================================================== -->
+                    <div id="panel-words" class="bg-white rounded-3xl shadow-lg shadow-blue-100/70 border border-blue-100 p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="word-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-extrabold uppercase tracking-wider">
+                                Word 1 of 6
+                            </span>
+                            <button type="button" onclick="pronounceCurrentWord()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Pronounce Word</span>
+                            </button>
+                        </div>
+
+                        <!-- Word Display Card -->
+                        <div class="bg-gradient-to-br from-blue-50 via-indigo-50/70 to-sky-50 rounded-2xl p-6 border border-blue-100 text-center space-y-2">
+                            <h2 id="word-title" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">Beautiful</h2>
+                            <p id="word-phonetic" class="text-sm sm:text-base font-semibold text-blue-600">/ˈbjuː.tɪ.fəl/</p>
+                            <div id="word-hindi-reveal" class="hidden pt-2">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm sm:text-base border border-emerald-200">
+                                    Hindi Meaning: <span id="word-hindi-text">Khoobsurat (खूबसूरत)</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Question & Answer Input -->
+                        <div class="space-y-3">
+                            <p id="word-question" class="text-sm sm:text-base font-bold text-slate-800">
+                                Can you tell me the meaning of "Beautiful" in Hindi or English?
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="text" id="word-answer-input" placeholder="Type meaning (e.g. Khoobsurat) or use Mic..."
+                                    onkeydown="if(event.key==='Enter') checkWordAnswer()"
+                                    class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 outline-none text-sm sm:text-base font-medium">
+                                
+                                <button type="button" id="word-mic-btn" onclick="startVoiceAnswer('word')" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer" title="Speak Answer">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span>Speak</span>
+                                </button>
+
+                                <button type="button" onclick="checkWordAnswer()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                                    Check Answer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="word-feedback" class="hidden rounded-2xl p-4 border text-sm font-medium leading-relaxed"></div>
+
+                        <!-- Navigation Footer -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+                            <button type="button" onclick="revealWordHint()" class="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-lightbulb"></i> Show Hindi Meaning & Example
+                            </button>
+                            <button type="button" onclick="nextWordLesson()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                                <span>Next Word</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- =================================================== -->
+                    <!-- PANEL B: ENGLISH SENTENCE LESSON                    -->
+                    <!-- =================================================== -->
+                    <div id="panel-sentences" class="hidden bg-white rounded-3xl shadow-lg shadow-blue-100/70 border border-blue-100 p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span id="sentence-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold uppercase tracking-wider">
+                                Sentence 1 of 6
+                            </span>
+                            <button type="button" onclick="pronounceCurrentSentence()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Listen to Sentence</span>
+                            </button>
+                        </div>
+
+                        <!-- Sentence Display Card -->
+                        <div class="bg-gradient-to-br from-indigo-50 via-blue-50/70 to-purple-50 rounded-2xl p-6 border border-indigo-100 text-center space-y-2.5">
+                            <h2 id="sentence-title" class="text-xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                                "I am going to school."
+                            </h2>
+                            <div id="sentence-hindi-reveal" class="hidden pt-2">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm sm:text-base border border-emerald-200">
+                                    Hindi: <span id="sentence-hindi-text">Main school ja raha hoon. (मैं स्कूल जा रहा हूँ।)</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Teacher Question & Answer Input -->
+                        <div class="space-y-3">
+                            <p id="sentence-question" class="text-sm sm:text-base font-bold text-slate-800">
+                                What does this sentence mean in Hindi?
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="text" id="sentence-answer-input" placeholder="Type Hindi meaning (e.g. Main school ja raha hoon)..."
+                                    onkeydown="if(event.key==='Enter') checkSentenceAnswer()"
+                                    class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm sm:text-base font-medium">
+                                
+                                <button type="button" id="sentence-mic-btn" onclick="startVoiceAnswer('sentence')" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer" title="Speak Answer">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span>Speak</span>
+                                </button>
+
+                                <button type="button" onclick="checkSentenceAnswer()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                                    Check Answer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="sentence-feedback" class="hidden rounded-2xl p-4 border text-sm font-medium leading-relaxed"></div>
+
+                        <!-- Navigation Footer -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+                            <button type="button" onclick="revealSentenceHint()" class="text-xs sm:text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-lightbulb"></i> Show Hindi Translation
+                            </button>
+                            <button type="button" onclick="nextSentenceLesson()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                                <span>Next Sentence</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- =================================================== -->
+                    <!-- PANEL C: 1-ON-1 DAILY PRACTICE CHAT                 -->
+                    <!-- =================================================== -->
+                    <div id="panel-conversation" class="hidden bg-white rounded-3xl shadow-lg shadow-blue-100/70 border border-blue-100 p-6 sm:p-7 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">1-on-1 Practice with Mustufa Haider</h3>
+                                <p class="text-xs text-slate-500">Ask any word meaning or practice speaking English sentences!</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                                <i class="fa-solid fa-circle text-[8px] mr-1"></i> Live Teacher
+                            </span>
+                        </div>
+
+                        <!-- Chat Messages Stream -->
+                        <div id="chat-messages" class="h-72 overflow-y-auto space-y-3 p-3 bg-slate-50 rounded-2xl border border-slate-100"></div>
+
+                        <!-- Quick Prompts -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="sendQuickChat('Hello Mustufa sir, how are you?')" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition cursor-pointer">
+                                "Hello sir, how are you?"
+                            </button>
+                            <button type="button" onclick="sendQuickChat('What is the meaning of Courage?')" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition cursor-pointer">
+                                "Meaning of Courage?"
+                            </button>
+                            <button type="button" onclick="sendQuickChat('Give me a sentence to practice.')" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition cursor-pointer">
+                                "Give me a practice sentence"
+                            </button>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="flex gap-2">
+                            <input type="text" id="chat-input" placeholder="Write or speak in English or Hindi..."
+                                onkeydown="if(event.key==='Enter') handleChatSubmit()"
+                                class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 outline-none text-sm font-medium">
+                            <button type="button" id="chat-mic-btn" onclick="startVoiceAnswer('chat')" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold text-sm transition cursor-pointer" title="Speak">
+                                <i class="fa-solid fa-microphone"></i>
+                            </button>
+                            <button type="button" onclick="handleChatSubmit()" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition cursor-pointer">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 text-xs text-slate-400 font-medium">
+        Learn English with Teacher Mustufa Haider • Speak, Listen & Grow Every Day
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT LOGIC: VOICE, SPEECH RECOGNITION, LESSONS & AI TUTOR     -->
+    <!-- =================================================================== -->
+    <script>
+        // -----------------------------------------------------------------
+        // APPLICATION STATE & LESSON BANK (BASIC & ADVANCED)
+        // -----------------------------------------------------------------
+        const appState = {
+            studentName: 'Student',
+            level: 'basic',
+            preferredMode: 'both',
+            activeTab: 'words',
+            wordIndex: 0,
+            sentenceIndex: 0,
+            score: 0,
+            completedCount: 0,
+            lastSpokenText: '',
+            chatHistory: [],
+            isListening: false
+        };
+
+        const lessonsData = {
+            basic: {
+                words: [
+                    {
+                        word: 'Beautiful',
+                        phonetic: '/ˈbjuː.tɪ.fəl/',
+                        hindi: 'Khoobsurat (खूबसूरत)',
+                        keywords: ['khoobsurat', 'khubsurat', 'sundar', 'सुंदर', 'खूबसूरत', 'beautiful'],
+                        exampleEn: 'The garden is very beautiful.',
+                        exampleHi: 'यह बगीचा बहुत खूबसूरत है।'
+                    },
+                    {
+                        word: 'Kind',
+                        phonetic: '/kaɪnd/',
+                        hindi: 'Dayalu (दयालु)',
+                        keywords: ['dayalu', 'दयालु', 'bhala', 'अच्छा', 'kind'],
+                        exampleEn: 'Mustufa is a kind teacher.',
+                        exampleHi: 'मुस्तफा एक दयालु शिक्षक हैं।'
+                    },
+                    {
+                        word: 'Happy',
+                        phonetic: '/ˈhæp.i/',
+                        hindi: 'Khush (खुश)',
+                        keywords: ['khush', 'खुश', 'prasanna', 'प्रसन्न', 'happy'],
+                        exampleEn: 'I am happy to learn English.',
+                        exampleHi: 'मैं इंग्लिश सीखकर खुश हूँ।'
+                    },
+                    {
+                        word: 'Water',
+                        phonetic: '/ˈwɔː.tər/',
+                        hindi: 'Paani (पानी)',
+                        keywords: ['paani', 'pani', 'पानी', 'jal', 'जल', 'water'],
+                        exampleEn: 'Please give me a glass of water.',
+                        exampleHi: 'कृपया मुझे एक गिलास पानी दो।'
+                    },
+                    {
+                        word: 'Friend',
+                        phonetic: '/frend/',
+                        hindi: 'Dost (दोस्त)',
+                        keywords: ['dost', 'दोस्त', 'mitra', 'मित्र', 'friend'],
+                        exampleEn: 'You are my good friend.',
+                        exampleHi: 'तुम मेरे अच्छे दोस्त हो।'
+                    },
+                    {
+                        word: 'Learn',
+                        phonetic: '/lɜːrn/',
+                        hindi: 'Seekhna (सीखना)',
+                        keywords: ['seekhna', 'sikhna', 'सीखना', 'padhna', 'learn'],
+                        exampleEn: 'We learn something new every day.',
+                        exampleHi: 'हम हर दिन कुछ नया सीखते हैं।'
+                    }
+                ],
+                sentences: [
+                    {
+                        en: 'I am going to school.',
+                        hindi: 'Main school ja raha hoon. (मैं स्कूल जा रहा हूँ।)',
+                        keywords: ['school', 'स्कूल', 'ja raha', 'जा रहा', 'going'],
+                        extraEn: 'I am reading a book.',
+                        extraHi: 'मैं एक किताब पढ़ रहा हूँ। (Main ek kitab padh raha hoon.)'
+                    },
+                    {
+                        en: 'This is my book.',
+                        hindi: 'Yeh meri kitab hai. (यह मेरी किताब है।)',
+                        keywords: ['kitab', 'किताब', 'meri', 'मेरी', 'book', 'yeh', 'यह'],
+                        extraEn: 'This is my bag.',
+                        extraHi: 'यह मेरा बैग है। (Yeh mera bag hai.)'
+                    },
+                    {
+                        en: 'Please help me.',
+                        hindi: 'Kripya meri madad karo. (कृपया मेरी मदद करो।)',
+                        keywords: ['madad', 'मदद', 'help', 'kripya', 'कृपया'],
+                        extraEn: 'Please sit down.',
+                        extraHi: 'कृपया बैठ जाओ। (Kripya baith jao.)'
+                    },
+                    {
+                        en: 'I like to read.',
+                        hindi: 'Mujhe padhna pasand hai. (मुझे पढ़ना पसंद है।)',
+                        keywords: ['padhna', 'पढ़ना', 'pasand', 'पसंद', 'read', 'like'],
+                        extraEn: 'I like to play.',
+                        extraHi: 'मुझे खेलना पसंद है। (Mujhe khelna pasand hai.)'
+                    },
+                    {
+                        en: 'The sun is bright.',
+                        hindi: 'Suraj chamakdar hai. (सूरज चमकदार है।)',
+                        keywords: ['suraj', 'सूरज', 'chamak', 'चमक', 'sun', 'bright'],
+                        extraEn: 'The sky is blue.',
+                        extraHi: 'आसमान नीला है। (Aasman neela hai.)'
+                    },
+                    {
+                        en: 'Thank you very much.',
+                        hindi: 'Aapka bahut dhanyavaad. (आपका बहुत धन्यवाद।)',
+                        keywords: ['dhanyavaad', 'धन्यवाद', 'shukriya', 'शुक्रिया', 'thank'],
+                        extraEn: 'You are welcome.',
+                        extraHi: 'आपका स्वागत है। (Aapka swagat hai.)'
+                    }
+                ]
+            },
+            advanced: {
+                words: [
+                    {
+                        word: 'Perseverance',
+                        phonetic: '/ˌpɜː.səˈvɪər.əns/',
+                        hindi: 'Lagatar koshish ya dridhata (लगातार कोशिश / दृढ़ता)',
+                        keywords: ['koshish', 'कोशिश', 'dridh', 'दृढ़', 'mehnat', 'मेहनत', 'perseverance'],
+                        exampleEn: 'Perseverance leads to long-term success.',
+                        exampleHi: 'लगातार कोशिश से बड़ी सफलता मिलती है।'
+                    },
+                    {
+                        word: 'Eloquent',
+                        phonetic: '/ˈel.ə.kwənt/',
+                        hindi: 'Prabhavshali aur spasht bolne wala (प्रभावशाली वक्ता)',
+                        keywords: ['bol', 'बोल', 'prabhav', 'प्रभाव', 'spasht', 'स्पष्ट', 'eloquent'],
+                        exampleEn: 'She gave an eloquent speech in English.',
+                        exampleHi: 'उसने इंग्लिश में बहुत प्रभावशाली भाषण दिया।'
+                    },
+                    {
+                        word: 'Resilient',
+                        phonetic: '/rɪˈzɪl.i.ənt/',
+                        hindi: 'Mushkilon se ubharne wala / lachila (मजबूत और उबरने वाला)',
+                        keywords: ['mushkil', 'मुश्किल', 'mazboot', 'मजबूत', 'ubhar', 'उबर', 'resilient'],
+                        exampleEn: 'Resilient learners never give up easily.',
+                        exampleHi: 'मजबूत सीखने वाले आसानी से हार नहीं मानते।'
+                    },
+                    {
+                        word: 'Ambiguous',
+                        phonetic: '/æmˈbɪɡ.ju.əs/',
+                        hindi: 'Aspasht ya jiske do arth hon (अस्पष्ट / दोअर्थी)',
+                        keywords: ['aspasht', 'अस्पष्ट', 'saf nahi', 'साफ़ नहीं', 'ambiguous'],
+                        exampleEn: 'Avoid ambiguous sentences while speaking.',
+                        exampleHi: 'बोलते समय अस्पष्ट वाक्यों से बचना चाहिए।'
+                    },
+                    {
+                        word: 'Diligent',
+                        phonetic: '/ˈdɪl.ɪ.dʒənt/',
+                        hindi: 'Mehanti aur lagan-sheel (मेहनती और लगनशील)',
+                        keywords: ['mehanti', 'मेहनती', 'lagan', 'लगन', 'hardworking', 'diligent'],
+                        exampleEn: 'A diligent student improves every week.',
+                        exampleHi: 'एक मेहनती छात्र हर हफ्ते बेहतर होता है।'
+                    },
+                    {
+                        word: 'Gratitude',
+                        phonetic: '/ˈɡræt.ɪ.tjuːd/',
+                        hindi: 'Kritagyata ya abhar (कृतज्ञता / आभार)',
+                        keywords: ['abhar', 'आभार', 'dhanyavaad', 'धन्यवाद', 'kritagya', 'कृतज्ञ', 'gratitude'],
+                        exampleEn: 'Expressing gratitude builds strong relationships.',
+                        exampleHi: 'आभार जताने से अच्छे रिश्ते बनते हैं।'
+                    }
+                ],
+                sentences: [
+                    {
+                        en: 'Practice makes a person confident.',
+                        hindi: 'Abhyas insaan ko aatmavishwasi banata hai. (अभ्यास इंसान को आत्मविश्वासी बनाता है।)',
+                        keywords: ['abhyas', 'अभ्यास', 'practice', 'vishwas', 'विश्वास', 'confident'],
+                        extraEn: 'Speaking daily builds fluency.',
+                        extraHi: 'रोज़ बोलने से धाराप्रवाह इंग्लिश आती है। (Roz bolne se dharapravaah English aati hai.)'
+                    },
+                    {
+                        en: 'Every mistake is a step toward improvement.',
+                        hindi: 'Har galti sudhar ki taraf ek kadam hai. (हर गलती सुधार की तरफ़ एक कदम है।)',
+                        keywords: ['galti', 'गलती', 'mistake', 'sudhar', 'सुधार', 'improve'],
+                        extraEn: 'Learn from errors without fear.',
+                        extraHi: 'बिना डरे गलतियों से सीखो। (Bina dare galtiyon se seekho.)'
+                    },
+                    {
+                        en: 'Consistency matters more than speed.',
+                        hindi: 'Niyamita gati se zyada zaroori hai. (नियमितता गति से ज़्यादा ज़रूरी है।)',
+                        keywords: ['niyam', 'नियम', 'roz', 'रोज़', 'consistency', 'speed', 'gati', 'गति'],
+                        extraEn: 'Twenty minutes daily is enough.',
+                        extraHi: 'रोज़ बीस मिनट काफ़ी हैं। (Roz bees minute kaafi hain.)'
+                    },
+                    {
+                        en: 'Listening carefully improves pronunciation.',
+                        hindi: 'Dhyan se sunne se ucharan sudharta hai. (ध्यान से सुनने से उच्चारण सुधरता है।)',
+                        keywords: ['sun', 'सुन', 'listen', 'ucharan', 'उच्चारण', 'pronunciation'],
+                        extraEn: 'Listen before you speak.',
+                        extraHi: 'बोलने से पहले ध्यान से सुनो। (Bolne se pehle dhyan se suno.)'
+                    },
+                    {
+                        en: 'Clear communication opens many doors.',
+                        hindi: 'Spasht baat-cheet kai raaste kholti hai. (स्पष्ट बातचीत कई रास्ते खोलती है।)',
+                        keywords: ['baat', 'बात', 'communication', 'raaste', 'रास्ते', 'clear', 'स्पष्ट'],
+                        extraEn: 'Speak clearly and calmly.',
+                        extraHi: 'साफ़ और शांत आवाज़ में बोलो। (Saaf aur shaant aawaz mein bolo.)'
+                    },
+                    {
+                        en: 'Hard work always pays off in the end.',
+                        hindi: 'Mehnat ka phal hamesha milta hai. (मेहनत का फल हमेशा मिलता है।)',
+                        keywords: ['mehnat', 'मेहनत', 'phal', 'फल', 'hard work', 'pays off'],
+                        extraEn: 'Stay patient and keep trying.',
+                        extraHi: 'धैर्य रखो और कोशिश जारी रखो। (Dhairya rakho aur koshish jaari rakho.)'
+                    }
+                ]
+            }
+        };
+
+        // -----------------------------------------------------------------
+        // ELEVENLABS VOICE ENGINE (DEFAULT SPEECHSYNTHESIS REMOVED)
+        // -----------------------------------------------------------------
+        const ELEVENLABS_CONFIG = {
+            apiKey: 'sk_94a6850477e9b82a744b1ef5c9cf0f5db83118171468bd0e',
+            voiceId: '21m00Tcm4TlvDq8ikWAM',
+            modelId: 'eleven_multilingual_v2',
+            stability: 0.5,
+            similarityBoost: 0.75,
+            style: 0.15,
+            useSpeakerBoost: true
+        };
+
+        let poseIntervalId = null;
+        let currentElevenAudio = null;
+        let currentElevenAudioUrl = null;
+        let speechSessionId = 0;
+        let resolvedVoiceId = null;
+        const elevenAudioCache = new Map();
+
+        function showVoiceErrorMessage(msg) {
+            const banners = [
+                document.getElementById('voice-error-banner'),
+                document.getElementById('classroom-voice-error')
+            ];
+            banners.forEach(el => {
+                if (!el) return;
+                if (msg) {
+                    el.textContent = msg;
+                    el.classList.remove('hidden');
+                } else {
+                    el.textContent = '';
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function startGesturePoses() {
+            stopGesturePoses();
+            const leftHands = document.querySelectorAll('.character-hand-left');
+            const books = document.querySelectorAll('.character-book-wrap');
+            let step = 0;
+
+            const applyPose = () => {
+                leftHands.forEach(el => {
+                    el.classList.remove('character-hand-left-active');
+                    void el.offsetWidth;
+                    el.classList.add('character-hand-left-active');
+                    const tilt = step % 2 === 0 ? 'rotate(-5deg)' : 'rotate(3deg)';
+                    el.style.transform = tilt;
+                });
+                books.forEach(el => {
+                    el.classList.remove('character-book-gesture');
+                    void el.offsetWidth;
+                    el.classList.add('character-book-gesture');
+                });
+                step++;
+            };
+
+            applyPose();
+            poseIntervalId = setInterval(applyPose, 2200);
+        }
+
+        function stopGesturePoses() {
+            if (poseIntervalId) {
+                clearInterval(poseIntervalId);
+                poseIntervalId = null;
+            }
+            document.querySelectorAll('.character-hand-left').forEach(el => {
+                el.classList.remove('character-hand-left-active');
+                el.style.transform = '';
+            });
+            document.querySelectorAll('.character-book-wrap').forEach(el => {
+                el.classList.remove('character-book-gesture');
+            });
+        }
+
+        function setSpeakingVisual(active) {
+            const introWrap = document.getElementById('intro-teacher-wrap');
+            const classWrap = document.getElementById('classroom-teacher-wrap');
+            const dot = document.getElementById('speaking-dot');
+            const mouths = document.querySelectorAll('.character-mouth');
+
+            if (active) {
+                if (introWrap) introWrap.classList.add('is-speaking');
+                if (classWrap) classWrap.classList.add('is-speaking');
+                if (dot) dot.classList.add('animate-ping', 'bg-emerald-500');
+                mouths.forEach(m => m.classList.add('character-mouth-talking'));
+                startGesturePoses();
+            } else {
+                if (introWrap) introWrap.classList.remove('is-speaking');
+                if (classWrap) classWrap.classList.remove('is-speaking');
+                if (dot) dot.classList.remove('animate-ping', 'bg-emerald-500');
+                mouths.forEach(m => m.classList.remove('character-mouth-talking'));
+                stopGesturePoses();
+            }
+        }
+
+        function stopElevenLabsPlayback() {
+            speechSessionId += 1;
+            if (currentElevenAudio) {
+                try {
+                    currentElevenAudio.pause();
+                    currentElevenAudio.currentTime = 0;
+                    currentElevenAudio.onplay = null;
+                    currentElevenAudio.onended = null;
+                    currentElevenAudio.onerror = null;
+                } catch (e) {
+                    // Ignore pause errors
+                }
+                currentElevenAudio = null;
+            }
+            if (currentElevenAudioUrl) {
+                try {
+                    URL.revokeObjectURL(currentElevenAudioUrl);
+                } catch (e) {
+                    // Ignore revoke errors
+                }
+                currentElevenAudioUrl = null;
+            }
+            setSpeakingVisual(false);
+        }
+
+        // Split long Hindi/English text into smooth chunks so playback does not stutter
+        function splitTextIntoChunks(text, maxLen = 220) {
+            const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!cleaned) return [];
+            if (cleaned.length <= maxLen) return [cleaned];
+
+            const sentences = cleaned.match(/[^।.!?]+[।.!?]?/g) || [cleaned];
+            const chunks = [];
+            let current = '';
+
+            for (const part of sentences) {
+                const trimmed = part.trim();
+                if (!trimmed) continue;
+                if ((current + ' ' + trimmed).trim().length <= maxLen) {
+                    current = (current + ' ' + trimmed).trim();
+                } else {
+                    if (current) chunks.push(current);
+                    current = trimmed;
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        async function getActiveVoiceId(apiKey) {
+            if (resolvedVoiceId) return resolvedVoiceId;
+
+            const candidateIds = [ELEVENLABS_CONFIG.voiceId, '21m00Tcm4TlvDq8ikWAM', 'pNInz6obpgDQGcFmaJgB'];
+            try {
+                const res = await fetch('https://api.elevenlabs.io/v1/voices', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'xi-api-key': apiKey
+                    }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    const voices = Array.isArray(data?.voices) ? data.voices : [];
+                    if (voices.length > 0) {
+                        const matched = voices.find(v => candidateIds.includes(v.voice_id)) || voices[0];
+                        resolvedVoiceId = matched.voice_id;
+                        return resolvedVoiceId;
+                    }
+                }
+            } catch (e) {
+                // Fall back to configured/default voice ID
+            }
+
+            resolvedVoiceId = ELEVENLABS_CONFIG.voiceId;
+            return resolvedVoiceId;
+        }
+
+        async function parseElevenLabsError(response) {
+            try {
+                const raw = await response.text();
+                if (!raw) return `HTTP ${response.status}`;
+                try {
+                    const parsed = JSON.parse(raw);
+                    return parsed?.detail?.message || parsed?.detail || parsed?.message || raw;
+                } catch (_) {
+                    return raw;
+                }
+            } catch (_) {
+                return `HTTP ${response.status}`;
+            }
+        }
+
+        async function synthesizeElevenLabsChunk(chunkText) {
+            const apiKey = (ELEVENLABS_CONFIG.apiKey || '').trim();
+            const voiceId = await getActiveVoiceId(apiKey);
+            const cacheKey = `${voiceId}|${ELEVENLABS_CONFIG.modelId}|${chunkText}`;
+            if (elevenAudioCache.has(cacheKey)) {
+                return elevenAudioCache.get(cacheKey);
+            }
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+            try {
+                const response = await fetch(
+                    `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'audio/mpeg',
+                            'xi-api-key': apiKey
+                        },
+                        body: JSON.stringify({
+                            text: chunkText,
+                            model_id: ELEVENLABS_CONFIG.modelId,
+                            voice_settings: {
+                                stability: ELEVENLABS_CONFIG.stability,
+                                similarity_boost: ELEVENLABS_CONFIG.similarityBoost,
+                                style: ELEVENLABS_CONFIG.style,
+                                use_speaker_boost: ELEVENLABS_CONFIG.useSpeakerBoost
+                            }
+                        }),
+                        signal: controller.signal
+                    }
+                );
+
+                clearTimeout(timeoutId);
+
+                if (!response.ok) {
+                    const detail = await parseElevenLabsError(response);
+                    throw new Error(`ElevenLabs (${response.status}): ${detail}`);
+                }
+
+                const blob = await response.blob();
+                if (!blob || blob.size === 0) {
+                    throw new Error('ElevenLabs ne empty audio bheja hai.');
+                }
+
+                elevenAudioCache.set(cacheKey, blob);
+                return blob;
+            } catch (err) {
+                clearTimeout(timeoutId);
+                if (err?.name === 'AbortError') {
+                    throw new Error('ElevenLabs request timeout ho gaya. Internet ya API key check karein.');
+                }
+                throw err;
+            }
+        }
+
+        function playAudioBlobAndWait(blob, playbackRate, sessionId) {
+            return new Promise((resolve, reject) => {
+                if (sessionId !== speechSessionId) {
+                    resolve();
+                    return;
+                }
+
+                const url = URL.createObjectURL(blob);
+                currentElevenAudioUrl = url;
+                const audio = new Audio(url);
+                audio.preload = 'auto';
+                audio.playbackRate = Math.max(0.75, Math.min(1.25, playbackRate));
+                currentElevenAudio = audio;
+
+                audio.onplay = () => {
+                    if (sessionId === speechSessionId) {
+                        setSpeakingVisual(true);
+                    }
+                };
+
+                audio.onended = () => {
+                    if (currentElevenAudioUrl === url) {
+                        try { URL.revokeObjectURL(url); } catch (e) {}
+                        currentElevenAudioUrl = null;
+                    }
+                    currentElevenAudio = null;
+                    resolve();
+                };
+
+                audio.onerror = () => {
+                    if (currentElevenAudioUrl === url) {
+                        try { URL.revokeObjectURL(url); } catch (e) {}
+                        currentElevenAudioUrl = null;
+                    }
+                    currentElevenAudio = null;
+                    reject(new Error('Browser audio player is audio ko play nahi kar paaya.'));
+                };
+
+                audio.play().catch(err => {
+                    reject(new Error(err?.message || 'Browser ne audio play block kiya — screen par click karein ya Replay Voice dabayein.'));
+                });
+            });
+        }
+
+        async function speakText(text, customRate = null) {
+            const cleanText = String(text || '').trim();
+            if (!cleanText) return;
+
+            appState.lastSpokenText = cleanText;
+            const speechBubble = document.getElementById('teacher-speech-text');
+            if (speechBubble) {
+                speechBubble.textContent = cleanText;
+            }
+
+            stopElevenLabsPlayback();
+            showVoiceErrorMessage('');
+            const sessionId = speechSessionId;
+
+            const trimmedKey = (ELEVENLABS_CONFIG.apiKey || '').trim();
+            if (!trimmedKey) {
+                showVoiceErrorMessage('ElevenLabs API key missing hai.');
+                setSpeakingVisual(false);
+                return;
+            }
+
+            const chunks = splitTextIntoChunks(cleanText);
+            const rate = customRate !== null ? customRate : (appState.level === 'basic' ? 0.94 : 1.02);
+            setSpeakingVisual(true);
+
+            try {
+                for (const chunk of chunks) {
+                    if (sessionId !== speechSessionId) return;
+                    const blob = await synthesizeElevenLabsChunk(chunk);
+                    if (sessionId !== speechSessionId) return;
+                    await playAudioBlobAndWait(blob, rate, sessionId);
+                }
+            } catch (err) {
+                const errMsg = String(err?.message || '');
+                const missingTtsPermission = errMsg.includes('text_to_speech') || errMsg.includes('401');
+
+                if (missingTtsPermission && 'speechSynthesis' in window) {
+                    console.warn('ElevenLabs key missing text_to_speech permission; using browser voice fallback.');
+                    showVoiceErrorMessage('ElevenLabs key mein "text_to_speech" permission missing hai — abhi browser voice chal rahi hai.');
+                    for (const chunk of chunks) {
+                        if (sessionId !== speechSessionId) return;
+                        await speakWithBrowserFallback(chunk, rate, sessionId);
+                    }
+                } else {
+                    console.error('ElevenLabs voice error:', err);
+                    if (sessionId === speechSessionId) {
+                        showVoiceErrorMessage(`Voice Error: ${errMsg || 'ElevenLabs se audio nahi aa paaya.'}`);
+                    }
+                }
+            } finally {
+                if (sessionId === speechSessionId) {
+                    setSpeakingVisual(false);
+                }
+            }
+        }
+
+        function speakWithBrowserFallback(text, rate, sessionId) {
+            return new Promise((resolve) => {
+                if (!('speechSynthesis' in window) || sessionId !== speechSessionId) {
+                    resolve();
+                    return;
+                }
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                    const hasHindi = /[\u0900-\u097F]/.test(text);
+                    const matchedVoice = voices.find(v =>
+                        hasHindi ? /hi(-|_)?in/i.test(v.lang) : /en(-|_)?(in|gb|us)/i.test(v.lang)
+                    );
+                    if (matchedVoice) {
+                        utter.voice = matchedVoice;
+                        utter.lang = matchedVoice.lang;
+                    } else {
+                        utter.lang = hasHindi ? 'hi-IN' : 'en-IN';
+                    }
+                    utter.rate = Math.max(0.75, Math.min(1.25, rate || 0.95));
+                    utter.pitch = 0.96;
+
+                    utter.onstart = () => {
+                        if (sessionId === speechSessionId) setSpeakingVisual(true);
+                    };
+                    utter.onend = () => resolve();
+                    utter.onerror = () => resolve();
+
+                    window.speechSynthesis.speak(utter);
+                } catch (_) {
+                    resolve();
+                }
+            });
+        }
+
+        // Automatically trigger Mustufa Haider's introduction using ElevenLabs on load
+        const INTRO_GREETING = 'नमस्ते! मेरा नाम मुस्तफा हैदर है। आपका नाम क्या है? वह बताओ मुझे, मैं आपको आपके नाम से बुलाऊँगा। आप बेसिक से सीखना चाहते हैं या एडवांस से? और आप वर्ड मीनिंग सीखना चाहते हैं या इंग्लिश सेंटेंसेस? चलो, मिलकर English सीखते हैं!';
+        let introSpokenOnce = false;
+
+        async function triggerAutoIntroSpeech() {
+            if (introSpokenOnce) return;
+            const trimmedKey = (ELEVENLABS_CONFIG.apiKey || '').trim();
+            if (!trimmedKey) {
+                appState.lastSpokenText = INTRO_GREETING;
+                return;
+            }
+
+            introSpokenOnce = true;
+            await speakText(INTRO_GREETING, 0.95);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(triggerAutoIntroSpeech, 350);
+        });
+
+        // If browser autoplay policy blocks initial audio, speak on first user interaction
+        document.addEventListener('pointerdown', () => {
+            if (!introSpokenOnce && !document.getElementById('intro-screen').classList.contains('hidden')) {
+                triggerAutoIntroSpeech();
+            }
+        }, { once: true });
+
+        function replayTeacherSpeech() {
+            if (appState.lastSpokenText) {
+                speakText(appState.lastSpokenText);
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // ONBOARDING FORM SUBMISSION
+        // -----------------------------------------------------------------
+        document.getElementById('onboarding-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('input-name').value.trim();
+            const errEl = document.getElementById('err-name');
+
+            if (!nameInput) {
+                errEl.classList.remove('hidden');
+                document.getElementById('input-name').focus();
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            appState.studentName = nameInput;
+            appState.level = document.querySelector('input[name="level"]:checked').value;
+            appState.preferredMode = document.querySelector('input[name="mode"]:checked').value;
+            appState.wordIndex = 0;
+            appState.sentenceIndex = 0;
+
+            // Update Header Stats
+            document.getElementById('hdr-name').textContent = appState.studentName;
+            document.getElementById('hdr-level').textContent = appState.level;
+            document.getElementById('header-stats').classList.remove('hidden');
+            document.getElementById('header-stats').classList.add('flex');
+
+            // Transition Screens
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('classroom-screen').classList.remove('hidden');
+
+            // Choose starting tab based on preference
+            const initialTab = appState.preferredMode === 'sentences' ? 'sentences' : 'words';
+            switchMode(initialTab, true);
+        });
+
+        function resetStudentSetup() {
+            stopElevenLabsPlayback();
+            document.getElementById('classroom-screen').classList.add('hidden');
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('intro-screen').classList.remove('hidden');
+        }
+
+        // -----------------------------------------------------------------
+        // TAB SWITCHING & LESSON LOADING
+        // -----------------------------------------------------------------
+        function switchMode(tab, isInitial = false) {
+            appState.activeTab = tab;
+
+            ['words', 'sentences', 'conversation'].forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tab) {
+                    btn.className = 'flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-xs cursor-pointer';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 text-slate-600 hover:bg-blue-50 cursor-pointer';
+                    panel.classList.add('hidden');
+                }
+            });
+
+            if (tab === 'words') {
+                loadWordLesson(isInitial);
+            } else if (tab === 'sentences') {
+                loadSentenceLesson(isInitial);
+            } else if (tab === 'conversation') {
+                initChatLesson();
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // WORD MEANING LESSON LOGIC (EXPLAINED IN HINDI)
+        // -----------------------------------------------------------------
+        function loadWordLesson(isFirstWelcome = false) {
+            const list = lessonsData[appState.level].words;
+            const item = list[appState.wordIndex % list.length];
+            const name = appState.studentName;
+
+            document.getElementById('word-badge').textContent = `Word ${(appState.wordIndex % list.length) + 1} of ${list.length}`;
+            document.getElementById('word-title').textContent = item.word;
+            document.getElementById('word-phonetic').textContent = item.phonetic;
+            document.getElementById('word-hindi-text').textContent = item.hindi;
+            document.getElementById('word-hindi-reveal').classList.add('hidden');
+            document.getElementById('word-answer-input').value = '';
+            document.getElementById('word-feedback').classList.add('hidden');
+            document.getElementById('word-question').textContent = `${name}, "${item.word}" का हिंदी मतलब क्या होता है?`;
+
+            const introMsg = isFirstWelcome
+                ? `नमस्ते ${name}! मैं मुस्तफा हैदर हूँ। आज हम एक नया English word सीखेंगे: ${item.word}। ध्यान से सुनो: ${item.word}। बताओ ${name}, ${item.word} का हिंदी मतलब क्या होता है?`
+                : `${name}, अब हमारा अगला word है ${item.word}। ध्यान से सुनो: ${item.word}। बताओ ${name}, इसका हिंदी अर्थ क्या है?`;
+
+            speakText(introMsg);
+        }
+
+        function pronounceCurrentWord() {
+            const list = lessonsData[appState.level].words;
+            const item = list[appState.wordIndex % list.length];
+            speakText(`${appState.studentName}, ध्यान से सुनो और साथ में बोलो: ${item.word}।`, 0.85);
+        }
+
+        function revealWordHint() {
+            const list = lessonsData[appState.level].words;
+            const item = list[appState.wordIndex % list.length];
+            document.getElementById('word-hindi-reveal').classList.remove('hidden');
+            speakText(`${appState.studentName}, ${item.word} का मतलब होता है ${item.hindi}। उदाहरण के लिए: ${item.exampleHi}`);
+        }
+
+        function checkWordAnswer() {
+            const list = lessonsData[appState.level].words;
+            const item = list[appState.wordIndex % list.length];
+            const name = appState.studentName;
+            const userAns = document.getElementById('word-answer-input').value.trim().toLowerCase();
+            const fbEl = document.getElementById('word-feedback');
+
+            if (!userAns) {
+                speakText(`${name}, पहले अपना जवाब लिखो या mic से बोलो!`);
+                return;
+            }
+
+            const isCorrect = item.keywords.some(kw => userAns.includes(kw.toLowerCase())) || userAns === item.hindi.toLowerCase();
+            document.getElementById('word-hindi-reveal').classList.remove('hidden');
+            fbEl.classList.remove('hidden');
+
+            if (isCorrect) {
+                appState.score += 10;
+                appState.completedCount += 1;
+                updateScoreUI();
+
+                fbEl.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm font-medium leading-relaxed';
+                fbEl.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> बहुत बढ़िया, ${name}!</strong> बिल्कुल सही जवाब! <strong>${item.word}</strong> का मतलब <strong>${item.hindi}</strong> होता है।<br><span class="text-xs text-emerald-700 mt-1 block">उदाहरण: "${item.exampleEn}" — ${item.exampleHi}</span>`;
+
+                speakText(`बहुत बढ़िया, ${name}! बिल्कुल सही जवाब! ${item.word} का मतलब ${item.hindi} होता है। उदाहरण: ${item.exampleHi}`);
+            } else {
+                fbEl.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 text-sm font-medium leading-relaxed';
+                fbEl.innerHTML = `<strong><i class="fa-solid fa-heart text-amber-600 mr-1"></i> कोई बात नहीं, ${name}!</strong> अच्छी कोशिश की। <strong>${item.word}</strong> का मतलब <strong>${item.hindi}</strong> होता है।<br><span class="text-xs text-amber-800 mt-1 block">उदाहरण: "${item.exampleEn}" — ${item.exampleHi}</span>`;
+
+                speakText(`कोई बात नहीं, ${name}! अच्छी कोशिश की। ${item.word} का मतलब ${item.hindi} होता है। एक उदाहरण देखो: ${item.exampleHi}`);
+            }
+        }
+
+        function nextWordLesson() {
+            appState.wordIndex += 1;
+            loadWordLesson(false);
+        }
+
+        // -----------------------------------------------------------------
+        // ENGLISH SENTENCE LESSON LOGIC (EXPLAINED IN HINDI)
+        // -----------------------------------------------------------------
+        function loadSentenceLesson(isFirstWelcome = false) {
+            const list = lessonsData[appState.level].sentences;
+            const item = list[appState.sentenceIndex % list.length];
+            const name = appState.studentName;
+
+            document.getElementById('sentence-badge').textContent = `Sentence ${(appState.sentenceIndex % list.length) + 1} of ${list.length}`;
+            document.getElementById('sentence-title').textContent = `"${item.en}"`;
+            document.getElementById('sentence-hindi-text').textContent = item.hindi;
+            document.getElementById('sentence-hindi-reveal').classList.add('hidden');
+            document.getElementById('sentence-answer-input').value = '';
+            document.getElementById('sentence-feedback').classList.add('hidden');
+            document.getElementById('sentence-question').textContent = `${name}, इस sentence का हिंदी मतलब क्या है?`;
+
+            const msg = isFirstWelcome
+                ? `नमस्ते ${name}! अब हम एक English sentence सीखेंगे: ${item.en}। ध्यान से सुनो ${name}, इसका हिंदी मतलब क्या होता है?`
+                : `${name}, अब इस sentence को देखो: ${item.en}। बताओ ${name}, इसका हिंदी मतलब क्या है?`;
+
+            speakText(msg);
+        }
+
+        function pronounceCurrentSentence() {
+            const list = lessonsData[appState.level].sentences;
+            const item = list[appState.sentenceIndex % list.length];
+            speakText(`${appState.studentName}, ध्यान से सुनो और ऐसे बोलकर प्रैक्टिस करो: ${item.en}`, 0.85);
+        }
+
+        function revealSentenceHint() {
+            const list = lessonsData[appState.level].sentences;
+            const item = list[appState.sentenceIndex % list.length];
+            document.getElementById('sentence-hindi-reveal').classList.remove('hidden');
+            speakText(`${appState.studentName}, इस सेंटेंस का हिंदी मतलब है: ${item.hindi}`);
+        }
+
+        function checkSentenceAnswer() {
+            const list = lessonsData[appState.level].sentences;
+            const item = list[appState.sentenceIndex % list.length];
+            const name = appState.studentName;
+            const userAns = document.getElementById('sentence-answer-input').value.trim().toLowerCase();
+            const fbEl = document.getElementById('sentence-feedback');
+
+            if (!userAns) {
+                speakText(`${name}, पहले हिंदी मतलब लिखो या बोलो!`);
+                return;
+            }
+
+            const matchedCount = item.keywords.filter(kw => userAns.includes(kw.toLowerCase())).length;
+            const isCorrect = matchedCount >= 1;
+
+            document.getElementById('sentence-hindi-reveal').classList.remove('hidden');
+            fbEl.classList.remove('hidden');
+
+            if (isCorrect) {
+                appState.score += 15;
+                appState.completedCount += 1;
+                updateScoreUI();
+
+                fbEl.className = 'rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm font-medium leading-relaxed';
+                fbEl.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> बहुत बढ़िया, ${name}!</strong> बिल्कुल सही! ऐसे ही सीखते रहो!<br><span class="text-xs text-emerald-700 mt-1 block">हिंदी मतलब: ${item.hindi}</span>`;
+
+                speakText(`बहुत बढ़िया, ${name}! बिल्कुल सही जवाब! इसका हिंदी मतलब है ${item.hindi}। ऐसे ही प्रैक्टिस करते रहो!`);
+            } else {
+                fbEl.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 text-sm font-medium leading-relaxed';
+                fbEl.innerHTML = `<strong><i class="fa-solid fa-heart text-amber-600 mr-1"></i> अच्छी कोशिश, ${name}!</strong> सही हिंदी मतलब है: <strong>${item.hindi}</strong>।<br><span class="text-xs text-amber-800 mt-1 block">एक और आसान उदाहरण: "${item.extraEn}" — ${item.extraHi}</span>`;
+
+                speakText(`अच्छी कोशिश, ${name}! ऐसे समझो—इसका सही हिंदी मतलब है ${item.hindi}। एक और आसान उदाहरण देखो: ${item.extraHi}`);
+            }
+        }
+
+        function nextSentenceLesson() {
+            appState.sentenceIndex += 1;
+            loadSentenceLesson(false);
+        }
+
+        function updateScoreUI() {
+            document.getElementById('hdr-score').textContent = appState.score;
+            document.getElementById('hdr-progress').textContent = appState.completedCount;
+        }
+
+        // -----------------------------------------------------------------
+        // 1-ON-1 CONVERSATION PRACTICE CHAT (IN HINDI)
+        // -----------------------------------------------------------------
+        function initChatLesson() {
+            const name = appState.studentName;
+            const container = document.getElementById('chat-messages');
+            if (appState.chatHistory.length === 0) {
+                const welcome = `नमस्ते ${name}! मैं मुस्तफा हैदर हूँ। चलो साथ में इंग्लिश की प्रैक्टिस करते हैं! आप किसी भी वर्ड का हिंदी मतलब पूछ सकते हो या कोई इंग्लिश सेंटेंस लिख सकते हो, मैं आपको समझाऊँगा।`;
+                appendChatMessage('teacher', welcome);
+                speakText(welcome);
+            } else {
+                const lastTeacherMsg = [...appState.chatHistory].reverse().find(m => m.sender === 'teacher');
+                if (lastTeacherMsg) speakText(lastTeacherMsg.text);
+            }
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendChatMessage(sender, text) {
+            appState.chatHistory.push({ sender, text });
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+
+            if (sender === 'teacher') {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full overflow-hidden border border-blue-300 bg-indigo-950 shrink-0">
+                        <img src="Gemini_Generated_Image_brer6cbrer6cbrer_5.png" alt="Mustufa Haider" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-top">
+                        <svg style="display:none" viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100" height="100" fill="#1e1b4b"/>
+                            <path d="M22 100 C22 72, 78 72, 78 100 Z" fill="#38bdf8"/>
+                            <circle cx="50" cy="46" r="22" fill="#fed7aa"/>
+                            <path d="M26 42 C24 18, 76 18, 74 42 Z" fill="#451a03"/>
+                        </svg>
+                    </div>
+                    <div class="bg-white border border-blue-100 rounded-2xl rounded-tl-none px-4 py-2.5 shadow-2xs max-w-[82%]">
+                        <div class="text-[11px] font-extrabold text-blue-700 mb-0.5">Mustufa Haider</div>
+                        <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(text)}</p>
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start justify-end gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="bg-blue-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 shadow-2xs max-w-[82%]">
+                        <div class="text-[11px] font-bold text-blue-100 mb-0.5">${escapeHtml(appState.studentName)}</div>
+                        <p class="text-sm leading-relaxed">${escapeHtml(text)}</p>
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendQuickChat(text) {
+            document.getElementById('chat-input').value = text;
+            handleChatSubmit();
+        }
+
+        function handleChatSubmit() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            appendChatMessage('student', text);
+
+            const reply = generateTeacherReply(text);
+            setTimeout(() => {
+                appendChatMessage('teacher', reply);
+                speakText(reply);
+            }, 350);
+        }
+
+        function generateTeacherReply(userText) {
+            const name = appState.studentName;
+            const lower = userText.toLowerCase();
+
+            const miniDict = {
+                courage: 'Courage का मतलब हिम्मत या साहस होता है। जैसे: "हिम्मत से बोलो, आपकी English ज़रूर अच्छी होगी।"',
+                success: 'Success का मतलब सफलता होता है। जैसे: "रोज़ practice करने से सफलता मिलती है।"',
+                knowledge: 'Knowledge का मतलब ज्ञान होता है। जैसे: "किताबें पढ़ने से हमारा ज्ञान बढ़ता है।"',
+                happy: 'Happy का मतलब खुश होता है। जैसे: "मुझे आपको पढ़ाकर बहुत खुशी हो रही है!"',
+                friend: 'Friend का मतलब दोस्त होता है। जैसे: "एक अच्छा दोस्त हमेशा साथ देता है।"'
+            };
+
+            for (const [word, explanation] of Object.entries(miniDict)) {
+                if (lower.includes(word)) {
+                    appState.score += 5;
+                    updateScoreUI();
+                    return `बहुत अच्छा सवाल, ${name}! ${explanation}`;
+                }
+            }
+
+            if (lower.includes('how are you') || lower.includes('hello') || lower.includes('hi') || lower.includes('namaste')) {
+                return `नमस्ते ${name}! मैं बिल्कुल ठीक हूँ, thank you! बताओ ${name}, आज आपने क्या किया? एक छोटा English sentence बोलकर देखो!`;
+            }
+
+            if (lower.includes('sentence') || lower.includes('practice')) {
+                const promptSentence = appState.level === 'basic'
+                    ? 'I drink water every morning.'
+                    : 'Determination turns dreams into reality.';
+                return `ज़रूर ${name}! इस sentence को ध्यान से सुनो: "${promptSentence}"। इसका हिंदी मतलब क्या होगा?`;
+            }
+
+            appState.score += 5;
+            updateScoreUI();
+            return `बहुत बढ़िया, ${name}! आपने कहा: "${userText}"। रोज़ थोड़ा-थोड़ा practice करते रहो—क्या आप "Happy" या "Learn" word से एक sentence बना सकते हो?`;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // -----------------------------------------------------------------
+        // SPEECH RECOGNITION (MICROPHONE INPUT)
+        // -----------------------------------------------------------------
+        function startVoiceAnswer(target) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const name = appState.studentName || 'Student';
+
+            if (!SpeechRecognition) {
+                speakText(`${name}, इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है, इसलिए आप बॉक्स में लिखकर जवाब दो।`);
+                return;
+            }
+
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            setSpeakingVisual(false);
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'hi-IN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const btnId = target === 'word' ? 'word-mic-btn' : target === 'sentence' ? 'sentence-mic-btn' : 'chat-mic-btn';
+            const btn = document.getElementById(btnId);
+
+            recognition.onstart = () => {
+                appState.isListening = true;
+                if (btn) btn.classList.add('mic-listening');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                if (target === 'word') {
+                    document.getElementById('word-answer-input').value = transcript;
+                    checkWordAnswer();
+                } else if (target === 'sentence') {
+                    document.getElementById('sentence-answer-input').value = transcript;
+                    checkSentenceAnswer();
+                } else {
+                    document.getElementById('chat-input').value = transcript;
+                    handleChatSubmit();
+                }
+            };
+
+            recognition.onerror = () => {
+                speakText(`${name}, आपकी आवाज़ साफ़ नहीं आई। कृपया फिर से बोलो या लिखकर जवाब दो।`);
+            };
+
+            recognition.onend = () => {
+                appState.isListening = false;
+                if (btn) btn.classList.remove('mic-listening');
+            };
+
+            recognition.start();
+        }
+    </script>
+</body>
+</html>

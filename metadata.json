@@ -1,0 +1,6 @@
+{
+  "name": "Mustufa English",
+  "description": "Interactive 1-on-1 English learning app with Teacher Mustufa Haider featuring voice playback, Hindi explanations, pronunciation practice, and daily conversation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
